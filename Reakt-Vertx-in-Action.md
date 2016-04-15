@@ -1,0 +1,26 @@
+#### From a test using Vertx event bus
+```java
+
+    @Test
+    public void fetchCount() throws Exception {
+...
+
+        /** Create the blocking promise for testing. */
+        final Promise<Message<String>> messagePromise = Promises.<Message<String>>blockingPromise();
+
+        eventBus.send("some-service",
+                jsonMapper.toJson(Arrays.asList(0, 10_000)),
+                new DeliveryOptions().addHeader("method", "fetchCount"), 
+          /** Convert the promise into a Vert.x Handler<AsyncResult<Message<String>>> */
+        convertPromise(messagePromise));
+
+        assertTrue(messagePromise.success());
+        final Expected<Message<String>> expect = messagePromise.expect();
+
+        assertTrue(expect.isPresent());
+        assertNotNull(expect.get());
+        final String body = expect.get().body();
+        assertTrue(Long.parseLong(body) > 0);
+    }
+
+```
