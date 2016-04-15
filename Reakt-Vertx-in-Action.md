@@ -14,11 +14,17 @@
           /** Convert the promise into a Vert.x Handler<AsyncResult<Message<String>>> */
         convertPromise(messagePromise));
 
+        /** Use the promise for testing. */
         assertTrue(messagePromise.success());
         final Expected<Message<String>> expect = messagePromise.expect();
 
+
+        /** Use the promise expect. */
         assertTrue(expect.isPresent());
+
+        /** Use the promise expect. */
         assertNotNull(expect.get());
+
         final String body = expect.get().body();
         assertTrue(Long.parseLong(body) > 0);
     }
